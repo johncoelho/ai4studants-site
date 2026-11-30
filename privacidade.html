@@ -30,6 +30,7 @@
 <li>Você entra na turma com um código e um nome. Não pedimos senha, e-mail, telefone nem localização.</li>
 <li>Guardamos seu nome, seu progresso nas lições e as conversas com o tutor.</li>
 <li>Suas mensagens ao tutor são enviadas a uma empresa de inteligência artificial para gerar a resposta. Não escreva dados pessoais (endereço, telefone, documentos) nas conversas.</li>
+<li>Quando você toca no Darwin para pedir uma pista num exercício, o enunciado do exercício (e, às vezes, a resposta que você marcou) vai para uma empresa de inteligência artificial escrever a pista. Seu nome não vai junto.</li>
 <li>Seu professor pode ver seu nome, seu progresso e suas conversas com o tutor.</li>
 <li>Não há anúncios e não vendemos dados.</li>
 <li>Você pode apagar tudo pelo botão "Apagar meus dados" dentro do aplicativo.</li>
@@ -65,11 +66,24 @@
 <h2>Com quem os dados são compartilhados (operadores)</h2>
 <ul>
 <li><strong>Supabase</strong>: banco de dados e autenticação dos professores. Guarda todos os dados listados acima.</li>
+<li><strong>OpenRouter e os provedores de inteligência artificial que ele usa</strong>: recebem o conteúdo do exercício quando o aluno pede uma pista ao Darwin. Veja a seção "Darwin: as pistas com inteligência artificial" abaixo.</li>
 <li><strong>Anthropic (inteligência artificial de terceiros)</strong>: cada mensagem do aluno ao tutor, junto com parte da conversa anterior (até 16 mensagens), a matéria, a série e o tópico da turma, é enviada à Anthropic para gerar a resposta do tutor. O nome do aluno não faz parte do que é enviado. Alunos não devem escrever dados pessoais nas conversas.</li>
 </ul>
 <p>Hospedagem do site e do aplicativo: <strong>[A DEFINIR: provedor de hospedagem do servidor do aplicativo]</strong>. Este site informativo é hospedado no GitHub Pages.</p>
 <p>Não vendemos dados, não os usamos para publicidade e não os compartilhamos com mais ninguém além dos operadores acima.</p>
 <p>Localização dos servidores e transferência internacional de dados: <strong>[A DEFINIR PELO JOHN: país dos servidores do Supabase e da Anthropic e base legal da transferência internacional]</strong>.</p>
+
+<h2>Darwin: as pistas com inteligência artificial</h2>
+<p>O Darwin é o beagle que dá pistas quando o aluno trava num exercício. Ele só aparece se o aluno tocar nele: usar o Darwin é opcional, e o jogo funciona normalmente sem ele. O Darwin não tem caixa de texto, então o aluno não escreve nada para ele.</p>
+<p>Para deixar a pista no jeito do Darwin, o Beagow pode enviar a um serviço de inteligência artificial de terceiros, por meio do <strong>OpenRouter</strong>, apenas:</p>
+<ul>
+<li>o conceito do exercício e a pergunta-guia preparada pela nossa equipe;</li>
+<li>o enunciado do exercício (sem as alternativas e sem a resposta certa);</li>
+<li>quando o erro do aluno é um erro comum que já prevemos, a descrição desse erro e a alternativa que o aluno marcou (ou o número que ele digitou).</li>
+</ul>
+<p><strong>Nunca são enviados</strong> o nome, o apelido, o código de identificação, a turma, a série, a escola nem o histórico do aluno.</p>
+<p>O OpenRouter repassa o pedido a provedores de inteligência artificial que podem estar <strong>fora do Brasil</strong> (transferência internacional de dados) e que <strong>podem guardar</strong> esse conteúdo segundo as regras deles. Por isso enviamos só o conteúdo do exercício, sem nada que identifique o aluno.</p>
+<p><strong>Nós não guardamos</strong> o que é enviado nem a resposta da inteligência artificial. Antes de mostrar a pista ao aluno, o servidor confere se ela não entrega a resposta e se não traz assunto impróprio; se houver qualquer problema, o Darwin mostra a pergunta-guia preparada pela nossa equipe, sem inteligência artificial.</p>
 
 <h2>Crianças e adolescentes</h2>
 <p>O uso é feito em turma, por indicação do professor ou da escola. Quem passa o código da turma ao aluno é o professor. Não há, hoje, outro mecanismo que verifique a idade do aluno ou colete o consentimento de pais ou responsáveis.</p>
@@ -95,7 +109,7 @@
 
 <h2>Alterações</h2>
 <p>Esta política pode mudar. A data da última atualização aparece abaixo.</p>
-<p>Última atualização: 29/11/2026 (versão de trabalho).</p>
+<p>Última atualização: 30/11/2026 (versão de trabalho).</p>
 </main>
 <footer><p>Beagow. Este site não usa cookies, rastreadores nem anúncios.</p></footer>
 </body>
